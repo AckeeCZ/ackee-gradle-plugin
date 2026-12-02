@@ -1,3 +1,5 @@
+import static io.github.ackeecz.gradle.util.PluginExtKt.loadProperties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -6,6 +8,7 @@ plugins {
 
 android {
     def appProperties = project.ext.appProperties
+    def keystoreProperties = loadProperties(project, "${rootDir}/keystore.properties")
 
     namespace 'cz.ackee.sample'
 
@@ -18,6 +21,26 @@ android {
         versionName = appProperties["version_name"]
 
         manifestPlaceholders = [appName: "Gradle build"]
+    }
+
+    signingConfigs {
+        ["debug", "beta", "release"].each { name ->
+            maybeCreate(name).with {
+                storeFile = rootProject.file("keystore/${keystoreProperties["${name}_key_file"]}")
+                storePassword = keystoreProperties["${name}_key_password"]
+                keyAlias = keystoreProperties["${name}_key_alias"]
+                keyPassword = keystoreProperties["${name}_key_password"]
+            }
+        }
+    }
+
+    buildTypes {
+        beta {
+            signingConfig signingConfigs.beta
+        }
+        release {
+            signingConfig signingConfigs.release
+        }
     }
 
     compileOptions {
