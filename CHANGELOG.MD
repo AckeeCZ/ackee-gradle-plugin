@@ -7,6 +7,18 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.4.1-nosigning.1] - 2026-12-02
+### Added
+- `loadProperties` function for loading a properties file in a build script (backported from 3.5.1).
+
+### Removed
+- **Breaking change**: The plugin no longer configures signing. The `debug` and `release` signing
+configs, the assignment of signing configs to the `debug`, `beta` and `release` build types and the
+`keystoreProperties` extension and `ext` property are removed. Signing configs and their assignment
+to build types have to be defined by the consuming project.
+- This is a maintenance release for projects on AGP 8. Projects on AGP 9 get the same change in 5.0.0.
+Do not move from this version to 3.5.x or 4.0.x, which configure signing again.
+
 ## [3.4.0] - 2025-09-16
 ### Removed
 - FetchDetektConfigTask because it is replaced by a new approach of Detekt config sharing (for more
