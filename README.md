@@ -48,34 +48,23 @@ The plugin configures the project to automatically copy assembled APK, app bundl
 
 ### Signing configs
 
-The plugin also defines two default signing configs: **Debug** and **Release**
+The plugin does not configure signing (since `3.4.1-nosigning.1`). Signing configs and their
+assignment to build types are defined by the project.
 
-- **Debug** config is used to sign **Beta** build types with a debug keystore that does not allow upload to Play Store.
-- **Release** config is used to sign **Release** build types that allow upload to Play Store.
+### Loading properties
 
-Credentials used for release signing should be defined in a file with the following properties:
-
-```
-key_alias=myapp
-key_file=release.keystore
-key_password=mypass
-```
-
-By default, the credentials are extracted from the `keystore.properties` file located in the project's root directory. You
-can change the location by declaring a custom path and/or fileName such as:
+`loadProperties` loads a properties file. The path is relative to the module's directory. If the file
+does not exist, the returned properties are empty.
 
 ```
-keystoreProperties {
-    path = "${project.rootDir}\\keystore\\" // optional
-    fileName = "release.keystore.properties" // optional
-}
-```
+import io.github.ackeecz.gradle.util.loadProperties
 
-in the app's module.
+val keystoreProperties = loadProperties("$rootDir/keystore.properties")
+```
 
 ### App properties
 
-Similarly to the `keystore.properties` file used for signing configs, the plugin expects an
+The plugin expects an
 `app.properties` file with at least `package_name` defined:
 
 ```
@@ -213,12 +202,11 @@ plugins {
 ```
 - `io.github.ackeecz.plugin.build` contains everything
 - `io.github.ackeecz.plugin.verifications` sets up detekt, code coverage, lint, copying git hooks
-- `io.github.ackeecz.plugin.variants` configures build types and signing
+- `io.github.ackeecz.plugin.variants` configures build types
 - `io.github.ackeecz.plugin.deployment` copies artifacts and checks changelog
 - `io.github.ackeecz.plugin.config` provides `app.properties` and sets `versionCode`
 
-App's `keystore.properties` and `app.properties` locations can be changed using
-`keystoreProperties` and `appProperties` such as:
+App's `app.properties` location can be changed using `appProperties` such as:
 
 ```
 appProperties {
